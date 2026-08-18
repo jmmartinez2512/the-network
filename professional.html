@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE NETWORK — App del Profesional</title>
+    <style>
+        :root {
+            --bg: #0b0f19;
+            --card: #161b22;
+            --accent-purple: #c084fc;
+            --green: #34d399;
+            --red: #f87171;
+            --text: #f3f4f6;
+            --border: #30363d;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .brand {
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .user-tag {
+            background: rgba(192, 132, 252, 0.15);
+            border: 1px solid var(--accent-purple);
+            color: var(--accent-purple);
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+
+        .section-title {
+            font-size: 12px;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .mission-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+
+        .mission-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .code-tag {
+            background: #4c1d95;
+            color: #c084fc;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 3px;
+        }
+
+        .req-id {
+            font-size: 11px;
+            color: #6b7280;
+            font-family: monospace;
+        }
+
+        .mission-body {
+            font-size: 13px;
+            color: #e5e7eb;
+            margin-bottom: 14px;
+            line-height: 1.4;
+        }
+
+        .pay-box {
+            background: #0d1117;
+            border: 1px dashed var(--green);
+            padding: 10px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .pay-amount {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--green);
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn {
+            border: none;
+            padding: 10px;
+            font-weight: bold;
+            font-size: 11px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-accept { background: var(--green); color: #000; }
+        .btn-reject { background: #1f2937; color: var(--red); border: 1px solid var(--border); }
+
+        .btn:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div>
+            <div class="brand">THE NETWORK</div>
+            <span style="font-size: 10px; color: #6b7280;">MODO OPERATIVO</span>
+        </div>
+        <div class="user-tag">ID: PURPLE-054</div>
+    </div>
+
+    <div class="section-title">Misiones Disponibles en tu Zona</div>
+
+    <div class="mission-card" id="mission-1">
+        <div class="mission-header">
+            <span class="code-tag">PURPLE / DOCENCIA</span>
+            <span class="req-id">REQ-2026-9941</span>
+        </div>
+        <div class="mission-body">
+            "Necesito un profesor de inglés intensivo por 1 semana para preparar una entrevista de trabajo en tecnología."
+        </div>
+        <div class="pay-box">
+            <span style="font-size: 11px; color: #9ca3af;">PAGO NETO A RECIBIR:</span>
+            <span class="pay-amount">$85.00 USD</span>
+        </div>
+        <div class="actions">
+            <button class="btn btn-accept" onclick="acceptMission('mission-1', '$85.00 USD')">Aceptar Misión</button>
+            <button class="btn btn-reject" onclick="rejectMission('mission-1')">Rechazar</button>
+        </div>
+    </div>
+
+    <div class="mission-card" id="mission-2">
+        <div class="mission-header">
+            <span class="code-tag">PURPLE / TRADUCCIÓN</span>
+            <span class="req-id">REQ-2026-4012</span>
+        </div>
+        <div class="mission-body">
+            "Traducción urgente de documento legal de 5 páginas de español a inglés."
+        </div>
+        <div class="pay-box">
+            <span style="font-size: 11px; color: #9ca3af;">PAGO NETO A RECIBIR:</span>
+            <span class="pay-amount">$42.50 USD</span>
+        </div>
+        <div class="actions">
+            <button class="btn btn-accept" onclick="acceptMission('mission-2', '$42.50 USD')">Aceptar Misión</button>
+            <button class="btn btn-reject" onclick="rejectMission('mission-2')">Rechazar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function acceptMission(id, amount) {
+        alert('¡Misión Aceptada con Éxito!\nSe han bloqueado ' + amount + ' en custodia (Escrow).\nPonte en contacto con el cliente a través de la plataforma.');
+        document.getElementById(id).style.border = '1px solid #34d399';
+        document.getElementById(id).style.opacity = '0.5';
+    }
+
+    function rejectMission(id) {
+        document.getElementById(id).remove();
+    }
+</script>
+
+</body>
+</html>
